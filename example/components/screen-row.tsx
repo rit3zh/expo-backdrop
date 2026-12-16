@@ -5,22 +5,19 @@ import { _COLORS } from '../constants';
 import type { IScreenRowProps } from '../interfaces';
 import FeedText from './feed-text';
 
-export default function ScreenRow({ icon, title, subtitle, onPress }: IScreenRowProps) {
+export default function ScreenRow({ title, subtitle, onPress }: IScreenRowProps) {
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
-      <View style={styles.icon}>
-        <Ionicons name={icon} size={22} color={_COLORS.plum} />
-      </View>
       <View style={styles.labels}>
-        <FeedText weight="bold" style={styles.title}>
+        <FeedText weight="medium" style={styles.title}>
           {title}
         </FeedText>
         <FeedText style={styles.subtitle}>{subtitle}</FeedText>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={_COLORS.muted} />
+      <Ionicons name="chevron-forward" size={16} color={_COLORS.muted} />
     </Pressable>
   );
 }
@@ -29,28 +26,18 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    padding: 16,
-    borderRadius: 24,
-    backgroundColor: _COLORS.white,
+    gap: 12,
+    paddingVertical: 18,
   },
   pressed: {
-    opacity: 0.6,
-  },
-  icon: {
-    width: 46,
-    height: 46,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: _COLORS.plumSoft,
+    opacity: 0.4,
   },
   labels: {
     flex: 1,
-    gap: 3,
+    gap: 4,
   },
   title: {
-    fontSize: 17,
+    fontSize: 18,
   },
   subtitle: {
     fontSize: 14,
