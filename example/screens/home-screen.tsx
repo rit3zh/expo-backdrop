@@ -1,9 +1,14 @@
 import { ProgressiveBlurView } from 'expo-backdrop';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { FeedText, ScreenRow } from '../components';
-import { _BLUR_INTENSITY, _BLUR_START_OFFSET, _GUTTER, _SCREENS } from '../constants';
-import { isAndroid } from '../constants/platform.constant';
+import {
+  _BLUR_INTENSITY,
+  _BLUR_START_OFFSET,
+  _COLORS,
+  _GUTTER,
+  _SCREENS,
+} from '../constants';
 import { useFeedLayout } from '../hooks';
 import type { IHomeScreenProps } from '../interfaces';
 
@@ -11,57 +16,50 @@ export default function HomeScreen({ onSelect }: IHomeScreenProps) {
   const { topInset, bottomInset } = useFeedLayout();
 
   return (
-    <>
-      {/* Stays the first child so the native header can find it to collapse its title and blur. */}
+    <View style={styles.root}>
       <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.content,
-          isAndroid
-            ? { paddingTop: topInset + 24, paddingBottom: bottomInset + 24 }
-            : styles.contentBelowHeader,
+          { paddingTop: topInset + 32, paddingBottom: bottomInset + 24 },
         ]}>
-        {isAndroid && (
-          <FeedText weight="bold" style={styles.title}>
-            expo-backdrop
-          </FeedText>
-        )}
-        {_SCREENS.map(({ id, icon, title, subtitle }) => (
-          <ScreenRow
-            key={id}
-            icon={icon}
-            title={title}
-            subtitle={subtitle}
-            onPress={() => onSelect(id)}
-          />
+        <FeedText weight="bold" style={styles.title}>
+          expo-backdrop
+        </FeedText>
+        {_SCREENS.map(({ id, title, subtitle }, index) => (
+          <View key={id}>
+            {index > 0 && <View style={styles.separator} />}
+            <ScreenRow title={title} subtitle={subtitle} onPress={() => onSelect(id)} />
+          </View>
         ))}
       </ScrollView>
 
-      {isAndroid && (
-        <ProgressiveBlurView
-          edge="top"
-          intensity={_BLUR_INTENSITY}
-          startOffset={_BLUR_START_OFFSET}
-          style={[styles.blur, { height: topInset + 28 }]}
-        />
-      )}
-    </>
+      <ProgressiveBlurView
+        edge="top"
+        intensity={_BLUR_INTENSITY}
+        startOffset={_BLUR_START_OFFSET}
+        style={[styles.blur, { height: topInset + 28 }]}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: _COLORS.background,
+  },
   content: {
     paddingHorizontal: _GUTTER,
-    gap: 12,
-  },
-  contentBelowHeader: {
-    paddingTop: 12,
-    paddingBottom: 24,
   },
   title: {
-    marginBottom: 12,
+    marginBottom: 16,
     fontSize: 32,
     letterSpacing: -0.5,
+  },
+  separator: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: _COLORS.hairline,
   },
   blur: {
     position: 'absolute',
