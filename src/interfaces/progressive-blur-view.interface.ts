@@ -1,13 +1,13 @@
 import type { ColorValue } from 'react-native';
 
-import type { TBlurTint, TProgressiveBlurEdge } from '../types';
+import type { TBlurTint, TProgressiveBlurEdge, TProgressiveBlurEdgeStyle } from '../types';
 import type { IBlurSurfaceProps } from './blur-surface.interface';
 
 interface IProgressiveBlurViewProps extends IBlurSurfaceProps {
   /**
    * Blur strength at the fully blurred edge, from `0` to `100`. It ramps down to no blur at the
    * opposite edge.
-   * @default 25
+   * @default 25 on iOS, and on Android with `edgeStyle="hard"`; otherwise 50
    */
   intensity?: number;
   /**
@@ -20,7 +20,8 @@ interface IProgressiveBlurViewProps extends IBlurSurfaceProps {
    * Colour washed over the blur, rising with it to full at the blurred edge, as on iOS 26's
    * navigation bars. Its alpha sets the wash at the edge. Pass `'transparent'` to turn it off.
    *
-   * Defaults to the background colour behind the content, at 85%.
+   * Defaults to the background colour behind the content, at 85%. With `edgeStyle="hard"` the wash
+   * is even, and defaults to near-white or near-black at 80%, whichever suits that background.
    */
   tintColor?: ColorValue;
   /**
@@ -28,6 +29,13 @@ interface IProgressiveBlurViewProps extends IBlurSurfaceProps {
    * @default 'top'
    */
   edge?: TProgressiveBlurEdge;
+  /**
+   * How the blur ends on the side opposite `edge`. `'soft'` fades it out. `'hard'` cuts it off at
+   * a hairline, with an even wash over a blur that grows towards `edge`, like iOS 27's hard scroll
+   * edge effect. `scrollFallback` and `fallbackColor` have no effect with `'hard'`.
+   * @default 'soft'
+   */
+  edgeStyle?: TProgressiveBlurEdgeStyle;
   /**
    * Fraction of the view, from `0` to `1` and measured from `edge`, that stays at full strength
    * before the fade begins.
