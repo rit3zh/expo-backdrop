@@ -2,6 +2,7 @@
   "expo": {
     "name": "expo-backdrop-example",
     "slug": "expo-backdrop-example",
+    "scheme": "expo-backdrop-example",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -24,10 +25,12 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "../app.plugin.js",
       "react-native-video",
       "expo-font",
       "expo-image",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-router"
     ]
   }
 }
