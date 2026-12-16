@@ -7,6 +7,7 @@ export { default as FeedHeader } from './feed-header';
 export { default as FeedText } from './feed-text';
 export { default as GlassButton } from './glass-button';
 export { default as PhotoStack } from './photo-stack';
+export { default as ScreenHeader } from './screen-header';
 export { default as ScreenRow } from './screen-row';
 export { default as Stat } from './stat';
 export { default as StoryBubble } from './story-bubble';
