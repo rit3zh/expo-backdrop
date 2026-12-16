@@ -8,9 +8,9 @@ import type { IGlassButtonProps } from '../interfaces';
 // Android (and iOS < 26) render GlassView as a plain view, so give it a solid chip instead.
 const _HAS_GLASS = isLiquidGlassAvailable();
 
-export default function GlassButton({ icon }: IGlassButtonProps) {
+export default function GlassButton({ icon, onPress, accessibilityLabel }: IGlassButtonProps) {
   return (
-    <Pressable hitSlop={6}>
+    <Pressable hitSlop={6} onPress={onPress} accessibilityLabel={accessibilityLabel}>
       <GlassView style={[styles.button, !_HAS_GLASS && styles.fallback]} isInteractive glassEffectStyle="clear">
         <Ionicons name={icon} size={18} color={_COLORS.text} />
       </GlassView>
