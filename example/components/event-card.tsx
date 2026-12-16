@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
-
 import { _COLORS, _GUTTER } from '../constants';
 import type { IEventCardProps } from '../interfaces';
 import EventMeta from './event-meta';
