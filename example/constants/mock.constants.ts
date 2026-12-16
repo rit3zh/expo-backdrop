@@ -1,8 +1,7 @@
 import type { IEvent, IStory } from '../interfaces';
 import { getUnsplashURL } from '../utils';
 
-const _PROFILE_IMAGE_URL =
-  'https://pbs.twimg.com/profile_images/2064564663019569152/5k4DbNsp_400x400.jpg';
+const _PROFILE_IMAGE_URL = 'https://avatars.githubusercontent.com/rit3zh?s=96';
 
 const _STORIES: IStory[] = [
   { id: 'own', label: 'Your story', isOwn: true, imageURL: _PROFILE_IMAGE_URL },
@@ -115,4 +114,11 @@ const _EVENTS: IEvent[] = [
   },
 ];
 
-export { _EVENTS, _PROFILE_IMAGE_URL, _STORIES };
+const _LIST_IMAGES = [
+  'https://i.pinimg.com/1200x/ca/59/95/ca59951755af70bd4e2e9adbfcdb6919.jpg',
+  'https://i.pinimg.com/736x/3b/b6/b3/3bb6b34ac50c2cfc7c495d73a4d82846.jpg',
+  'https://i.pinimg.com/1200x/83/48/93/834893a808e0c0ba2c1c6bc1c6819f33.jpg',
+  'https://i.pinimg.com/736x/52/02/72/520272de0cb7222a0f36d73d849e756c.jpg',
+];
+
+export { _EVENTS, _LIST_IMAGES, _PROFILE_IMAGE_URL, _STORIES };
