@@ -1,0 +1,438 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark mode follows the OS: there is no `.dark` class to toggle. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/* Design tokens: a quiet neutral palette, light by default, dark when the OS asks for it. */
+:root {
+	/* What liquid glass refracts where nothing is drawn under it. The renderer reads hex only. */
+	--glass-surface: #ffffff;
+	--surface: #f5f5f7;
+	--surface-hover: #ebebee;
+	--surface-active: #e3e3e7;
+	--muted-foreground: oklch(0.556 0 0);
+	--faint: #858585;
+	--border: oklch(0.922 0 0);
+	--accent: oklch(0.97 0 0);
+	/* Selected text. */
+	--highlight: oklch(0.68 0.17 250);
+
+	/* Code: sugar-high reads these. */
+	--sh-identifier: #0a0a0a;
+	--sh-keyword: #b4441b;
+	--sh-string: #0f7b4b;
+	--sh-class: #0b7a8a;
+	--sh-property: #2f5fb3;
+	--sh-entity: #7448c7;
+	--sh-jsxliterals: #0a0a0a;
+	--sh-sign: #8a8a8a;
+	--sh-comment: #a3a3a3;
+	--sh-break: #0a0a0a;
+	--sh-space: #0a0a0a;
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0 0);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0 0);
+	--primary: oklch(0.205 0 0);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.97 0 0);
+	--secondary-foreground: oklch(0.205 0 0);
+	--muted: oklch(0.97 0 0);
+	--accent-foreground: oklch(0.205 0 0);
+	--destructive: oklch(0.577 0.245 27.325);
+	--input: oklch(0.922 0 0);
+	--ring: oklch(0.708 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--radius: 0.625rem;
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.145 0 0);
+	--sidebar-primary: oklch(0.205 0 0);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.97 0 0);
+	--sidebar-accent-foreground: oklch(0.205 0 0);
+	--sidebar-border: oklch(0.922 0 0);
+	--sidebar-ring: oklch(0.708 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--glass-surface: #0a0a0a;
+		--background: #0a0a0a;
+		--foreground: #fafafa;
+		--surface: #161618;
+		--surface-hover: #1f1f22;
+		--surface-active: #28282c;
+		--muted-foreground: #a3a3a3;
+		--faint: #808080;
+		--border: #262626;
+		--highlight: oklch(0.74 0.15 250);
+
+		--sh-identifier: #f5f5f5;
+		--sh-keyword: #f0926a;
+		--sh-string: #7fd3a4;
+		--sh-class: #6fd0dc;
+		--sh-property: #8fb4f5;
+		--sh-entity: #c4a6fb;
+		--sh-jsxliterals: #f5f5f5;
+		--sh-sign: #7a7a7a;
+		--sh-comment: #666666;
+		--sh-break: #f5f5f5;
+		--sh-space: #f5f5f5;
+
+		--card: oklch(0.205 0 0);
+		--card-foreground: oklch(0.985 0 0);
+		--popover: oklch(0.205 0 0);
+		--popover-foreground: oklch(0.985 0 0);
+		--primary: oklch(0.922 0 0);
+		--primary-foreground: oklch(0.205 0 0);
+		--secondary: oklch(0.269 0 0);
+		--secondary-foreground: oklch(0.985 0 0);
+		--muted: oklch(0.269 0 0);
+		--accent: oklch(0.269 0 0);
+		--accent-foreground: oklch(0.985 0 0);
+		--destructive: oklch(0.704 0.191 22.216);
+		--input: oklch(1 0 0 / 15%);
+		--ring: oklch(0.556 0 0);
+		--chart-1: oklch(0.87 0 0);
+		--chart-2: oklch(0.556 0 0);
+		--chart-3: oklch(0.439 0 0);
+		--chart-4: oklch(0.371 0 0);
+		--chart-5: oklch(0.269 0 0);
+		--sidebar: oklch(0.205 0 0);
+		--sidebar-foreground: oklch(0.985 0 0);
+		--sidebar-primary: oklch(0.488 0.243 264.376);
+		--sidebar-primary-foreground: oklch(0.985 0 0);
+		--sidebar-accent: oklch(0.269 0 0);
+		--sidebar-accent-foreground: oklch(0.985 0 0);
+		--sidebar-border: oklch(1 0 0 / 10%);
+		--sidebar-ring: oklch(0.556 0 0);
+	}
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-surface: var(--surface);
+	--color-surface-hover: var(--surface-hover);
+	--color-surface-active: var(--surface-active);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-faint: var(--faint);
+	--color-border: var(--border);
+	--color-accent: var(--accent);
+
+	--font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+	--font-heading: var(--font-sans);
+
+	--color-sidebar-ring: var(--sidebar-ring);
+
+	--color-sidebar-border: var(--sidebar-border);
+
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+	--color-sidebar-accent: var(--sidebar-accent);
+
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+	--color-sidebar-primary: var(--sidebar-primary);
+
+	--color-sidebar-foreground: var(--sidebar-foreground);
+
+	--color-sidebar: var(--sidebar);
+
+	--color-chart-5: var(--chart-5);
+
+	--color-chart-4: var(--chart-4);
+
+	--color-chart-3: var(--chart-3);
+
+	--color-chart-2: var(--chart-2);
+
+	--color-chart-1: var(--chart-1);
+
+	--color-ring: var(--ring);
+
+	--color-input: var(--input);
+
+	--color-destructive: var(--destructive);
+
+	--color-accent-foreground: var(--accent-foreground);
+
+	--color-muted: var(--muted);
+
+	--color-secondary-foreground: var(--secondary-foreground);
+
+	--color-secondary: var(--secondary);
+
+	--color-primary-foreground: var(--primary-foreground);
+
+	--color-primary: var(--primary);
+
+	--color-popover-foreground: var(--popover-foreground);
+
+	--color-popover: var(--popover);
+
+	--color-card-foreground: var(--card-foreground);
+
+	--color-card: var(--card);
+
+	--radius-sm: calc(var(--radius) * 0.6);
+
+	--radius-md: calc(var(--radius) * 0.8);
+
+	--radius-lg: var(--radius);
+
+	--radius-xl: calc(var(--radius) * 1.4);
+
+	--radius-2xl: calc(var(--radius) * 1.8);
+
+	--radius-3xl: calc(var(--radius) * 2.2);
+
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+	html {
+		color-scheme: light dark;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		@apply font-sans text-[15px] antialiased bg-background text-foreground;
+		font-feature-settings: "ss01";
+	}
+
+	button {
+		cursor: pointer;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--foreground);
+		outline-offset: 2px;
+	}
+
+	::selection {
+		background: color-mix(in oklch, var(--highlight) 30%, transparent);
+	}
+
+	* {
+		@apply border-border outline-ring/50;
+	}
+}
+
+/* Docs prose. Body copy is muted; headings, links, strong text and inline code are in ink. */
+@layer components {
+	.doc-body {
+		margin-top: 3rem;
+		color: var(--muted-foreground);
+		line-height: 1.7;
+	}
+
+	.doc-body > :first-child {
+		margin-top: 0;
+	}
+
+	.doc-body h2 {
+		margin: 3.5rem 0 0.625rem;
+		scroll-margin-top: 2rem;
+		color: var(--foreground);
+		font-weight: 600;
+	}
+
+	.doc-body h3 {
+		margin: 1.75rem 0 0.5rem;
+		color: var(--foreground);
+		font-weight: 600;
+	}
+
+	.doc-body :is(p, ul, ol) + :is(p, ul, ol) {
+		margin-top: 0.875rem;
+	}
+
+	.doc-body :is(ul, ol) {
+		padding-left: 1.125rem;
+	}
+
+	.doc-body ul {
+		list-style: disc;
+	}
+
+	.doc-body ol {
+		list-style: decimal;
+	}
+
+	.doc-body li + li {
+		margin-top: 0.375rem;
+	}
+
+	.doc-body li::marker {
+		color: var(--faint);
+	}
+
+	.doc-body strong {
+		color: var(--foreground);
+		font-weight: inherit;
+	}
+
+	.doc-body a:not(.doc-anchor) {
+		color: var(--foreground);
+		text-decoration: underline;
+		text-decoration-color: var(--border);
+		text-underline-offset: 3px;
+		transition: text-decoration-color 0.14s;
+	}
+
+	.doc-body a:not(.doc-anchor):hover {
+		text-decoration-color: var(--foreground);
+	}
+
+	.doc-body :not(pre) > code {
+		color: var(--foreground);
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+	}
+
+	.doc-anchor {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+
+	/* The second string is the alternative text: screen readers skip the mark. */
+	.doc-anchor::after {
+		content: "#";
+		content: "#" / "";
+		color: var(--faint);
+		opacity: 0;
+		transition: opacity 0.14s;
+	}
+
+	.doc-anchor:hover::after,
+	.doc-anchor:focus-visible::after {
+		opacity: 1;
+	}
+
+	.doc-code,
+	.doc-table-wrap,
+	.doc-note {
+		margin: 1.25rem 0;
+		border-radius: 18px;
+		background: var(--surface);
+	}
+
+	.doc-code {
+		position: relative;
+	}
+
+	.doc-code pre {
+		margin: 0;
+		padding: 18px 20px;
+		overflow-x: auto;
+		color: var(--foreground);
+		font-family: var(--font-mono);
+		font-size: 13px;
+		line-height: 1.7;
+		letter-spacing: -0.01em;
+		tab-size: 2;
+	}
+
+	.doc-code-name {
+		display: block;
+		padding: 16px 20px 0;
+		color: var(--faint);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+
+	.doc-code-name + pre {
+		padding-top: 6px;
+	}
+
+	.doc-table-wrap {
+		padding: 8px 20px;
+		overflow-x: auto;
+	}
+
+	.doc-table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	.doc-table th {
+		padding: 10px 24px 4px 0;
+		color: var(--faint);
+		font-weight: inherit;
+		text-align: left;
+		white-space: nowrap;
+	}
+
+	.doc-table td {
+		padding: 8px 24px 8px 0;
+		vertical-align: top;
+	}
+
+	.doc-table td:first-child {
+		color: var(--foreground);
+		white-space: nowrap;
+	}
+
+	.doc-table td:last-child {
+		min-width: 9rem;
+	}
+
+	.doc-table :is(th, td):last-child {
+		padding-right: 0;
+	}
+
+	.doc-note {
+		padding: 16px 20px;
+		color: var(--foreground);
+	}
+}
+
+@utility no-scrollbar {
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+/* An iOS blur material. `materialStyle` in `lib/tints.ts` sets the variables. */
+@utility material {
+	-webkit-backdrop-filter: var(--material);
+	backdrop-filter: var(--material);
+	background-color: var(--material-wash);
+
+	@media (prefers-color-scheme: dark) {
+		-webkit-backdrop-filter: var(--material-dark);
+		backdrop-filter: var(--material-dark);
+		background-color: var(--material-wash-dark);
+	}
+}
+
+/*
+ * iOS's continuous corner for a given radius. It starts 1.528 times further out and bends like a
+ * superellipse. Browsers without `corner-shape` draw a plain round corner.
+ */
+@utility rounded-continuous-* {
+	border-radius: calc(--value(integer) * 1px);
+
+	@supports (corner-shape: superellipse(1.7)) {
+		border-radius: calc(--value(integer) * 1.528px);
+		corner-shape: superellipse(1.7);
+	}
+}
