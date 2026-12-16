@@ -4,10 +4,11 @@ import { StyleSheet, View } from 'react-native';
 
 import { _BLUR_INTENSITY, _BLUR_START_OFFSET, _GUTTER, _PROFILE_IMAGE_URL } from '../constants';
 import { useFeedLayout } from '../hooks';
+import type { IFeedHeaderProps } from '../interfaces';
 import FeedText from './feed-text';
 import GlassButton from './glass-button';
 
-export default function FeedHeader() {
+export default function FeedHeader({ onBack }: IFeedHeaderProps) {
   const { topInset, headerHeight } = useFeedLayout();
 
   return (
@@ -19,6 +20,7 @@ export default function FeedHeader() {
         style={[styles.blur, { height: headerHeight + 28 }]}
       />
       <View style={[styles.header, { paddingTop: topInset, height: headerHeight }]}>
+        <GlassButton icon="chevron-back" onPress={onBack} accessibilityLabel="Back" />
         <Image source={{ uri: _PROFILE_IMAGE_URL }} style={styles.logo} contentFit="cover" />
         <FeedText weight="medium" style={styles.title} numberOfLines={1}>
           What’s your next event?
