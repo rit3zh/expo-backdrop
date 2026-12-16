@@ -9,7 +9,7 @@ import FeedText from './feed-text';
 export default function BlurPhotoCard({ event, edge }: IBlurPhotoCardProps) {
   return (
     <View style={styles.card}>
-      <ComposeProgressiveBlurView edge={edge} blurRadius={28} style={styles.blur}>
+      <ComposeProgressiveBlurView edge={edge} blurRadius={10} style={styles.blur}>
         <Image source={{ uri: event.photos[0] }} style={styles.photo} contentFit="cover" />
       </ComposeProgressiveBlurView>
       <View style={styles.caption}>
