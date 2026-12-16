@@ -54,7 +54,7 @@ public class BackdropBlurViewModule: Module {
 
     View(ProgressiveBlurView.self) {
       Prop("intensity") { (view: ProgressiveBlurView, intensity: Double?) in
-        view.intensity = intensity ?? 50
+        view.intensity = intensity ?? 25
       }
 
       Prop("tint") { (view: ProgressiveBlurView, tint: TintStyle?) in
@@ -67,6 +67,10 @@ public class BackdropBlurViewModule: Module {
 
       Prop("edge") { (view: ProgressiveBlurView, edge: ProgressiveBlurEdge?) in
         view.edge = edge ?? .top
+      }
+
+      Prop("edgeStyle") { (view: ProgressiveBlurView, edgeStyle: ProgressiveBlurEdgeStyle?) in
+        view.edgeStyle = edgeStyle ?? .soft
       }
 
       Prop("startOffset") { (view: ProgressiveBlurView, offset: Double?) in
