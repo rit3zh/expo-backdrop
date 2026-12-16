@@ -1,10 +1,15 @@
+export type { IBlurPhotoCardProps } from './blur-photo-card.interface';
 export type { IEvent } from './event.interface';
 export type { IEventCardProps } from './event-card.interface';
 export type { IEventMetaProps } from './event-meta.interface';
+export type { IFeedHeaderProps } from './feed-header.interface';
 export type { IFeedLayout } from './feed-layout.interface';
 export type { IFeedTextProps } from './feed-text.interface';
 export type { IGlassButtonProps } from './glass-button.interface';
+export type { IHomeScreenProps } from './home-screen.interface';
 export type { IPhotoStackProps } from './photo-stack.interface';
+export type { IScreenProps } from './screen.interface';
+export type { IScreenRowProps } from './screen-row.interface';
 export type { IStatProps } from './stat.interface';
 export type { IStory } from './story.interface';
 export type { IStoryBubbleProps } from './story-bubble.interface';
