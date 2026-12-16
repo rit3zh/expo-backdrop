@@ -1,21 +1,23 @@
 const _SCREENS = [
   {
     id: 'events',
-    icon: 'calendar',
     title: 'Events',
-    subtitle: 'A feed scrolling under ProgressiveBlurView',
+    subtitle: 'A feed under a soft blur',
+  },
+  {
+    id: 'image-list',
+    title: 'Image List',
+    subtitle: 'Photos under a progressive blur',
   },
   {
     id: 'hard-edge',
-    icon: 'remove',
     title: 'Hard Edge',
-    subtitle: 'ProgressiveBlurView cut off at a hairline',
+    subtitle: 'A blur cut off at a hairline',
   },
   {
     id: 'compose-blur',
-    icon: 'logo-android',
-    title: 'Compose Progressive Blur',
-    subtitle: 'Photos inside ComposeProgressiveBlurView, Android 13+',
+    title: 'Compose Blur',
+    subtitle: 'Blurred photos on Android 13+',
   },
 ] as const;
 
