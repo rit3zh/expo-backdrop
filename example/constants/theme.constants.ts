@@ -16,7 +16,7 @@ const _COLORS = {
   btn: '#16151a99',
   muted: '#8A8791',
   soft: '#5B5862',
-  hairline: '#EFEDF2',
+  hairline: 'rgba(22,21,26,0.12)',
   chip: '#F4F2F7',
   brand: '#4F9A6C',
   plum: '#B23A74',
