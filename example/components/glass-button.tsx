@@ -11,7 +11,10 @@ const _HAS_GLASS = isLiquidGlassAvailable();
 export default function GlassButton({ icon, onPress, accessibilityLabel }: IGlassButtonProps) {
   return (
     <Pressable hitSlop={6} onPress={onPress} accessibilityLabel={accessibilityLabel}>
-      <GlassView style={[styles.button, !_HAS_GLASS && styles.fallback]} isInteractive glassEffectStyle="clear">
+      <GlassView
+        style={[styles.button, !_HAS_GLASS && styles.fallback]}
+        isInteractive
+        glassEffectStyle="clear">
         <Ionicons name={icon} size={18} color={_COLORS.text} />
       </GlassView>
     </Pressable>
@@ -23,7 +26,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
