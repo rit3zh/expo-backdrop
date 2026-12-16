@@ -2,7 +2,7 @@ import type { ProgressiveBlurEdge } from 'expo-backdrop';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { BlurPhotoCard, FeedText, GlassButton } from '../components';
+import { BlurPhotoCard, FeedText, ScreenHeader } from '../components';
 import { _BLUR_EDGES, _COLORS, _EVENTS, _GUTTER } from '../constants';
 import { useFeedLayout } from '../hooks';
 import type { IScreenProps } from '../interfaces';
@@ -10,19 +10,14 @@ import type { IScreenProps } from '../interfaces';
 const _PHOTO_EVENTS = _EVENTS.filter((event) => event.photos.length > 0);
 
 export default function ComposeBlurScreen({ onBack }: IScreenProps) {
-  const { topInset, bottomInset, headerHeight } = useFeedLayout();
+  const { bottomInset, headerHeight } = useFeedLayout();
   const [selectedEdge, setSelectedEdge] = useState<ProgressiveBlurEdge>('bottom');
 
   return (
     <View style={styles.root}>
-      <View style={[styles.header, { paddingTop: topInset, height: headerHeight }]}>
-        <GlassButton icon="chevron-back" onPress={onBack} accessibilityLabel="Back" />
-        <FeedText weight="medium" style={styles.title} numberOfLines={1}>
-          Compose Progressive Blur
-        </FeedText>
-      </View>
+      <ScreenHeader title="Compose Blur" onBack={onBack} />
 
-      <View style={styles.edges}>
+      <View style={[styles.edges, { marginTop: headerHeight }]}>
         {_BLUR_EDGES.map((edge) => {
           const selected = edge === selectedEdge;
           return (
@@ -58,38 +53,29 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: _COLORS.background,
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: _GUTTER,
-  },
-  title: {
-    flex: 1,
-    fontSize: 17,
-  },
   edges: {
     flexDirection: 'row',
     gap: 8,
     paddingHorizontal: _GUTTER,
-    paddingVertical: 12,
+    paddingTop: 4,
+    paddingBottom: 12,
   },
   edge: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 8,
     borderRadius: 999,
-    backgroundColor: _COLORS.white,
   },
   edgeSelected: {
-    backgroundColor: _COLORS.text,
+    backgroundColor: _COLORS.white,
   },
   edgeLabel: {
     fontSize: 14,
+    color: _COLORS.muted,
     textTransform: 'capitalize',
   },
   edgeLabelSelected: {
-    color: _COLORS.white,
+    color: _COLORS.text,
   },
   content: {
     paddingHorizontal: _GUTTER,
