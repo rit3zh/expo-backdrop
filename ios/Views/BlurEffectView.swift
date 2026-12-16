@@ -20,6 +20,13 @@ final class BlurEffectView: UIVisualEffectView {
 
   init() {
     super.init(effect: nil)
+    // Entering the background finishes the paused animator, leaving the effect at full strength.
+    NotificationCenter.default.addObserver(
+      self,
+      selector: #selector(applyEffect),
+      name: UIApplication.willEnterForegroundNotification,
+      object: nil
+    )
   }
 
   required init?(coder aDecoder: NSCoder) { nil }
@@ -33,13 +40,19 @@ final class BlurEffectView: UIVisualEffectView {
     applyEffect()
   }
 
-  private func applyEffect() {
+  @objc private func applyEffect() {
     guard window != nil else { return }
 
     if isDetoxPresent() {
       effect = intensity > 0 ? visualEffect : nil
       return
     }
+
+    // Views often mount while animations are disabled, such as during a screen push. The animator
+    // would then jump to the full effect instead of pausing at `intensity`.
+    let animationsWereEnabled = UIView.areAnimationsEnabled
+    UIView.setAnimationsEnabled(true)
+    defer { UIView.setAnimationsEnabled(animationsWereEnabled) }
 
     effect = nil
     animator?.stopAnimation(true)
