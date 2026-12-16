@@ -1,17 +1,11 @@
 import { useFonts } from 'expo-font';
-import { isLiquidGlassAvailable } from 'expo-glass-effect';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-import { _COLORS, _FONTS, _FONT_SOURCES } from '../constants';
-import { isAndroid } from '../constants/platform.constant';
-
-// iOS 26+ blurs content under the bar with its scroll edge effect. Earlier versions need a bar
-// material instead, and setting both makes them overlap.
-const _HAS_SCROLL_EDGE_EFFECT = isLiquidGlassAvailable();
+import { _COLORS, _FONT_SOURCES } from '../constants';
 
 export const unstable_settings = {
-  initialRouteName: 'index',
+  anchor: 'index',
 };
 
 export default function RootLayout() {
@@ -24,26 +18,14 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
+          // Screens draw their own titles. A native header on only some of them animates
+          // separately from the page, which makes the title jump during transitions.
           headerShown: false,
           contentStyle: { backgroundColor: _COLORS.background },
-        }}>
-        <Stack.Screen
-          name="index"
-          options={{
-            // Android's toolbar can't blur, so HomeScreen draws its own title and blur there.
-            headerShown: !isAndroid,
-            headerTransparent: true,
-            headerShadowVisible: false,
-            headerTintColor: _COLORS.text,
-            headerTitleStyle: { fontFamily: _FONTS.bold },
-            headerLargeTitleEnabled: true,
-            headerLargeTitleStyle: { fontFamily: _FONTS.bold },
-            headerLargeTitleShadowVisible: false,
-            headerLargeStyle: { backgroundColor: 'transparent' },
-            headerBlurEffect: _HAS_SCROLL_EDGE_EFFECT ? undefined : 'systemChromeMaterial',
-          }}
-        />
-      </Stack>
+          // iOS 26+ draws its own soft edge under the status bar, which would stack with ours.
+          scrollEdgeEffects: { top: 'hidden' },
+        }}
+      />
     </>
   );
 }
