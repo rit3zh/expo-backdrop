@@ -18,6 +18,7 @@ import com.qmdeve.blurview.BlurNative
 import com.qmdeve.blurview.util.Utils
 import com.qmdeve.blurview.widget.BlurView as QmBlurView
 import expo.modules.blurview.enums.ProgressiveBlurEdge
+import expo.modules.blurview.enums.ProgressiveBlurEdgeStyle
 import kotlin.math.asin
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -31,6 +32,14 @@ internal class ProgressiveBlurLayer(context: Context) : QmBlurView(context, null
     set(value) {
       if (field == value) return
       field = value
+      invalidateShaders()
+    }
+
+  var edgeStyle: ProgressiveBlurEdgeStyle = ProgressiveBlurEdgeStyle.SOFT
+    set(value) {
+      if (field == value) return
+      field = value
+      updateCaptureScale()
       invalidateShaders()
     }
 
@@ -48,12 +57,20 @@ internal class ProgressiveBlurLayer(context: Context) : QmBlurView(context, null
       invalidateShaders()
     }
 
+  /** Hairline drawn where a hard edge cuts off. */
+  var lineColor: Int = Color.TRANSPARENT
+    set(value) {
+      if (field == value) return
+      field = value
+      invalidate()
+    }
+
   var radius: Float = 0f
     set(value) {
       if (field == value) return
       field = value
       setBlurRadius(value)
-      setDownsampleFactor(max(MIN_CAPTURE_SCALE, value * levelStrength(0) / LEVEL_RADIUS))
+      updateCaptureScale()
     }
 
   private val gpuLevels = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) List(LEVEL_COUNT) { GpuLevel() } else null
@@ -62,12 +79,18 @@ internal class ProgressiveBlurLayer(context: Context) : QmBlurView(context, null
 
   private val maskPaint = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) }
   private val washPaint = Paint()
+  private val linePaint = Paint()
   private val sourceRect = Rect()
   private val destinationRect = Rect()
   private var bands: List<Band>? = null
 
   init {
     setOverlayColor(Color.TRANSPARENT)
+  }
+
+  private fun updateCaptureScale() {
+    val minScale = if (edgeStyle == ProgressiveBlurEdgeStyle.HARD) HARD_MIN_CAPTURE_SCALE else MIN_CAPTURE_SCALE
+    setDownsampleFactor(max(minScale, radius * levelStrength(0) / LEVEL_RADIUS))
   }
 
   override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -138,6 +161,20 @@ internal class ProgressiveBlurLayer(context: Context) : QmBlurView(context, null
     if (washColor ushr 24 != 0) {
       canvas.drawRect(destinationRect, washPaint)
     }
+    if (edgeStyle == ProgressiveBlurEdgeStyle.HARD) {
+      linePaint.color = lineColor
+      canvas.drawRect(lineRect(), linePaint)
+    }
+  }
+
+  private fun lineRect(): Rect {
+    val thickness = (resources.displayMetrics.density / 3).roundToInt().coerceAtLeast(1)
+    return when (edge) {
+      ProgressiveBlurEdge.TOP -> Rect(0, height - thickness, width, height)
+      ProgressiveBlurEdge.BOTTOM -> Rect(0, 0, width, thickness)
+      ProgressiveBlurEdge.LEFT -> Rect(width - thickness, 0, width, height)
+      ProgressiveBlurEdge.RIGHT -> Rect(0, 0, thickness, height)
+    }
   }
 
   private fun drawCpuLevel(canvas: Canvas, bitmap: Bitmap, band: Band) {
@@ -161,7 +198,11 @@ internal class ProgressiveBlurLayer(context: Context) : QmBlurView(context, null
   private fun invalidateShaders() {
     bands = null
     washPaint.shader = if (width > 0 && height > 0) {
-      val stops = fade(0f, fadeLength, rising = true) + GradientStop(1f, 1f)
+      val stops = if (edgeStyle == ProgressiveBlurEdgeStyle.HARD) {
+        listOf(GradientStop(0f, 1f), GradientStop(1f, 1f))
+      } else {
+        fade(0f, fadeLength, rising = true) + GradientStop(1f, 1f)
+      }
       edgeGradient(edge, width, height, washColor, stops)
     } else {
       null
@@ -181,8 +222,14 @@ internal class ProgressiveBlurLayer(context: Context) : QmBlurView(context, null
       Band(stops, rect, edgeGradient(edge, width, height, Color.BLACK, stops))
     }
 
-  private fun positionAtDepth(depth: Float): Float =
-    fadeLength * inverseSmoothstep((depth / LEVEL_COUNT).coerceIn(0f, 1f))
+  private fun positionAtDepth(depth: Float): Float {
+    val strength = (depth / LEVEL_COUNT).coerceIn(0f, 1f)
+    return when (edgeStyle) {
+      ProgressiveBlurEdgeStyle.SOFT -> fadeLength * inverseSmoothstep(strength)
+      // The blur rises fast at the cutoff, then holds.
+      ProgressiveBlurEdgeStyle.HARD -> fadeLength * HARD_RAMP_SHARE * strength
+    }
+  }
 
   private fun rectBetween(start: Float, end: Float): Rect {
     val w = width.toFloat()
@@ -288,6 +335,11 @@ internal class ProgressiveBlurLayer(context: Context) : QmBlurView(context, null
     const val LEVEL_RADIUS = 5f
 
     const val MIN_CAPTURE_SCALE = 4f
+
+    // A hard edge starts from sharp content, which a coarser capture would already blur.
+    const val HARD_MIN_CAPTURE_SCALE = 2f
+
+    const val HARD_RAMP_SHARE = 0.3f
 
     const val MIN_GPU_RADIUS = 0.5f
 
