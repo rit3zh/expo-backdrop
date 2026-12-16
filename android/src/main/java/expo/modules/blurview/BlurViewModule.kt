@@ -3,9 +3,11 @@ package expo.modules.blurview
 import android.graphics.Color
 import android.view.View
 import expo.modules.blurview.enums.ProgressiveBlurEdge
+import expo.modules.blurview.enums.ProgressiveBlurEdgeStyle
 import expo.modules.blurview.enums.TintStyle
 import expo.modules.blurview.records.CornerRadii
 import expo.modules.blurview.views.BlurView
+import expo.modules.blurview.views.ComposeProgressiveBlurView
 import expo.modules.blurview.views.GaussianBlurView
 import expo.modules.blurview.views.ProgressiveBlurView
 import expo.modules.kotlin.modules.Module
@@ -123,7 +125,7 @@ class BlurViewModule : Module() {
       }
 
       Prop("intensity") { view: ProgressiveBlurView, intensity: Float? ->
-        view.intensity = intensity ?: ProgressiveBlurView.DEFAULT_INTENSITY
+        view.intensity = intensity
       }
 
       Prop("tint") { view: ProgressiveBlurView, tint: TintStyle? ->
@@ -138,6 +140,10 @@ class BlurViewModule : Module() {
         view.edge = edge ?: ProgressiveBlurEdge.TOP
       }
 
+      Prop("edgeStyle") { view: ProgressiveBlurView, edgeStyle: ProgressiveBlurEdgeStyle? ->
+        view.edgeStyle = edgeStyle ?: ProgressiveBlurEdgeStyle.SOFT
+      }
+
       Prop("startOffset") { view: ProgressiveBlurView, offset: Float? ->
         view.startOffset = offset ?: 0f
       }
@@ -148,6 +154,24 @@ class BlurViewModule : Module() {
 
       Prop("fallbackColor") { view: ProgressiveBlurView, color: Color? ->
         view.fallbackColor = color?.let { it.toArgb() }
+      }
+    }
+
+    View(ComposeProgressiveBlurView::class) {
+      Prop("edge") { view: ComposeProgressiveBlurView, edge: ProgressiveBlurEdge? ->
+        view.edge = edge ?: ProgressiveBlurEdge.TOP
+      }
+
+      Prop("blurRadius") { view: ComposeProgressiveBlurView, radius: Float? ->
+        view.blurRadius = radius ?: ComposeProgressiveBlurView.DEFAULT_BLUR_RADIUS
+      }
+
+      Prop("startOffset") { view: ComposeProgressiveBlurView, offset: Float? ->
+        view.startOffset = offset ?: 0f
+      }
+
+      OnViewDidUpdateProps { view: ComposeProgressiveBlurView ->
+        view.applyBlurEffect()
       }
     }
   }
