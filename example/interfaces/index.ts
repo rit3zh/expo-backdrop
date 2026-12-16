@@ -9,6 +9,7 @@ export type { IGlassButtonProps } from './glass-button.interface';
 export type { IHomeScreenProps } from './home-screen.interface';
 export type { IPhotoStackProps } from './photo-stack.interface';
 export type { IScreenProps } from './screen.interface';
+export type { IScreenHeaderProps } from './screen-header.interface';
 export type { IScreenRowProps } from './screen-row.interface';
 export type { IStatProps } from './stat.interface';
 export type { IStory } from './story.interface';
