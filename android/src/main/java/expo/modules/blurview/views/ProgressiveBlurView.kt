@@ -17,6 +17,7 @@ import android.widget.ScrollView
 import com.facebook.react.uimanager.BackgroundStyleApplicator
 import com.qmdeve.blurview.util.Utils
 import expo.modules.blurview.enums.ProgressiveBlurEdge
+import expo.modules.blurview.enums.ProgressiveBlurEdgeStyle
 import expo.modules.blurview.enums.TintStyle
 import expo.modules.kotlin.AppContext
 import expo.modules.kotlin.views.ExpoView
@@ -37,7 +38,8 @@ class ProgressiveBlurView(context: Context, appContext: AppContext) : ExpoView(c
     }
   }
 
-  var intensity: Float = DEFAULT_INTENSITY
+  /** `null` uses the default for `edgeStyle`. */
+  var intensity: Float? = null
     set(value) {
       field = value
       applyIntensity()
@@ -61,6 +63,15 @@ class ProgressiveBlurView(context: Context, appContext: AppContext) : ExpoView(c
     set(value) {
       field = value
       blurLayer.edge = value
+      updateGradients()
+      updateLayerVisibility()
+    }
+
+  var edgeStyle: ProgressiveBlurEdgeStyle = ProgressiveBlurEdgeStyle.SOFT
+    set(value) {
+      field = value
+      blurLayer.edgeStyle = value
+      applyIntensity()
       updateGradients()
       updateLayerVisibility()
     }
@@ -103,8 +114,14 @@ class ProgressiveBlurView(context: Context, appContext: AppContext) : ExpoView(c
   private val fadeLength: Float
     get() = 1 - startOffset.coerceIn(0f, 1f)
 
+  private val isHard: Boolean
+    get() = edgeStyle == ProgressiveBlurEdgeStyle.HARD
+
+  private val resolvedIntensity: Float
+    get() = intensity ?: if (isHard) DEFAULT_HARD_INTENSITY else DEFAULT_INTENSITY
+
   private val strength: Float
-    get() = intensity.coerceIn(0f, 100f) / 100f
+    get() = resolvedIntensity.coerceIn(0f, 100f) / 100f
 
   override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
     setMeasuredDimension(
@@ -130,7 +147,8 @@ class ProgressiveBlurView(context: Context, appContext: AppContext) : ExpoView(c
   }
 
   private fun applyIntensity() {
-    val radius = strength * BlurView.MAX_RADIUS_DP * resources.displayMetrics.density
+    val maxRadius = if (isHard) HARD_MAX_RADIUS_DP else BlurView.MAX_RADIUS_DP
+    val radius = strength * maxRadius * resources.displayMetrics.density
     if (radius <= 0f) return
     blurLayer.radius = radius
   }
@@ -138,8 +156,16 @@ class ProgressiveBlurView(context: Context, appContext: AppContext) : ExpoView(c
   private fun updateGradients() {
     val background = backgroundColorBehind()
 
+    if (isHard) {
+      val dark = isDark(background)
+      blurLayer.washColor = blurTintColor
+        ?: withAlpha(if (dark) HARD_WASH_DARK else HARD_WASH_LIGHT, HARD_WASH_OPACITY)
+      blurLayer.lineColor = withAlpha(if (dark) Color.WHITE else Color.BLACK, HARD_LINE_OPACITY)
+      return
+    }
+
     val wash = blurTintColor ?: withAlpha(background, DEFAULT_WASH_OPACITY)
-    blurLayer.washColor = if (Color.alpha(wash) > 0) wash else tint.toOverlayColor(intensity)
+    blurLayer.washColor = if (Color.alpha(wash) > 0) wash else tint.toOverlayColor(resolvedIntensity)
 
     val fallback = fallbackColor ?: background
     val stops = fade(0f, fadeLength, rising = true) + GradientStop(1f, 1f)
@@ -147,14 +173,20 @@ class ProgressiveBlurView(context: Context, appContext: AppContext) : ExpoView(c
   }
 
   private fun backgroundColorBehind(): Int {
-    var ancestor = parent as? View
-    while (ancestor != null) {
-      val color = runCatching { BackgroundStyleApplicator.getBackgroundColor(ancestor) }.getOrNull()
-        ?: (ancestor.background as? ColorDrawable)?.color
-      if (color != null && Color.alpha(color) == 255) {
-        return color
+    val frame = rectInWindow(this)
+    var child: View = this
+    var container = child.parent as? ViewGroup
+    while (container != null) {
+      // React Native can flatten a page's background view into a sibling of its content.
+      for (i in container.indexOfChild(child) - 1 downTo 0) {
+        val sibling = container.getChildAt(i)
+        if (sibling.visibility == VISIBLE && rectInWindow(sibling).contains(frame)) {
+          opaqueBackgroundColor(sibling)?.let { return it }
+        }
       }
-      ancestor = ancestor.parent as? View
+      opaqueBackgroundColor(container)?.let { return it }
+      child = container
+      container = container.parent as? ViewGroup
     }
     val typedValue = TypedValue()
     return if (context.theme.resolveAttribute(android.R.attr.colorBackground, typedValue, true) &&
@@ -169,7 +201,8 @@ class ProgressiveBlurView(context: Context, appContext: AppContext) : ExpoView(c
 
   private fun updateLayerVisibility() {
     val coverage = contentCoverage()
-    val blurAmount = if (scrollFallback) liveBlurAmount else 1f
+    // The fallback is a soft gradient, which would make a hard edge disappear mid-scroll.
+    val blurAmount = if (scrollFallback && !isHard) liveBlurAmount else 1f
 
     val blurAlpha = blurAmount * coverage
     blurLayer.showWith(blurAlpha, blurAlpha > 0f && strength > 0f)
@@ -273,6 +306,23 @@ class ProgressiveBlurView(context: Context, appContext: AppContext) : ExpoView(c
     private const val SCROLL_VIEW_CHECK_INTERVAL_MS = 500L
 
     private const val DEFAULT_WASH_OPACITY = 0.85f
+
+    // Tuned so that the same `intensity` looks the same as on iOS.
+    private const val DEFAULT_HARD_INTENSITY = 25f
+    private const val HARD_MAX_RADIUS_DP = 16.4f
+    private const val HARD_WASH_OPACITY = 0.8f
+    private const val HARD_WASH_LIGHT = 0xFFF9F9F9.toInt()
+    private const val HARD_WASH_DARK = 0xFF171717.toInt()
+    private const val HARD_LINE_OPACITY = 0.08f
+
+    private fun isDark(color: Int): Boolean =
+      0.299f * Color.red(color) + 0.587f * Color.green(color) + 0.114f * Color.blue(color) < 127.5f
+
+    private fun opaqueBackgroundColor(view: View): Int? {
+      val color = runCatching { BackgroundStyleApplicator.getBackgroundColor(view) }.getOrNull()
+        ?: (view.background as? ColorDrawable)?.color
+      return color?.takeIf { Color.alpha(it) == 255 }
+    }
 
     private fun withAlpha(color: Int, alpha: Float): Int =
       (color and 0x00FFFFFF) or ((Color.alpha(color) * alpha).roundToInt() shl 24)
