@@ -1,19 +1,15 @@
-import { useFonts } from 'expo-font';
-import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { EventCard, FeedFooter, FeedHeader, StoryRow } from './components';
-import { _COLORS, _EVENTS, _FONT_SOURCES, _GUTTER, _STORIES } from './constants';
-import { useFeedLayout } from './hooks';
+import { EventCard, FeedFooter, FeedHeader, StoryRow } from '../components';
+import { _COLORS, _EVENTS, _GUTTER, _STORIES } from '../constants';
+import { useFeedLayout } from '../hooks';
+import type { IScreenProps } from '../interfaces';
 
-function Feed() {
+export default function EventsScreen({ onBack }: IScreenProps) {
   const { headerHeight, footerHeight } = useFeedLayout();
 
   return (
     <View style={styles.root}>
-      <StatusBar style="dark" />
-
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: headerHeight + 8, paddingBottom: footerHeight + 12 }}>
@@ -27,21 +23,9 @@ function Feed() {
         ))}
       </ScrollView>
 
-      <FeedHeader />
+      <FeedHeader onBack={onBack} />
       <FeedFooter />
     </View>
-  );
-}
-
-export default function App() {
-  const [fontsLoaded] = useFonts(_FONT_SOURCES);
-
-  if (!fontsLoaded) return <View style={styles.root} />;
-
-  return (
-    <SafeAreaProvider style={styles.root}>
-      <Feed />
-    </SafeAreaProvider>
   );
 }
 
