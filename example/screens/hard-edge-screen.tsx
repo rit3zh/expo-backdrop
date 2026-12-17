@@ -26,10 +26,13 @@ export default function HardEdgeScreen({ onBack }: IScreenProps) {
 
       <ProgressiveBlurView
         edge="top"
-        edgeStyle="hard"
-        style={[styles.blur, { height: headerHeight }]}
+        edgeStyle="soft"
+        intensity={8}
+        startOffset={0.5}
+        tintColor={'#dfdfdfbb'}
+        style={[styles.blur, { height: headerHeight + 32 }]}
       />
-      <ScreenHeader title="Hard Edge" onBack={onBack} />
+      <ScreenHeader title="" onBack={onBack} showBack={false} />
     </View>
   );
 }
