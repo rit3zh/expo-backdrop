@@ -7,7 +7,9 @@ import { DocHeading } from "@/components/docs/doc-heading";
 import { DocNote } from "@/components/docs/doc-note";
 import { DocPage } from "@/components/docs/doc-page";
 
-const metadata: Metadata = { title: "Install" };
+const lead = "Add the package, then rebuild the app so its native code is included.";
+
+const metadata: Metadata = { title: "Install", description: lead };
 
 const runners = [
 	{ label: "bun", run: "bunx expo" },
@@ -18,11 +20,7 @@ const runners = [
 
 function InstallPage() {
 	return (
-		<DocPage
-			href="/docs/installation"
-			title="Install"
-			lead="Add the package, then rebuild the app so its native code is included."
-		>
+		<DocPage href="/docs/installation" title="Install" lead={lead}>
 			<CodeTabs
 				tabs={runners.map(({ label, run }) => ({
 					label,
