@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-	<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
-	<rect width="32" height="32" rx="9" fill="#0a0a0a"/>
-	<circle cx="20" cy="16" r="7" fill="#fafafa" opacity=".7" filter="url(#b)"/>
-	<circle cx="13" cy="16" r="6" fill="#fafafa"/>
-</svg>
