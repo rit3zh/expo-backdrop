@@ -5,11 +5,13 @@ import { DocHeading } from "@/components/docs/doc-heading";
 import { DocPage } from "@/components/docs/doc-page";
 import { DocTable } from "@/components/docs/doc-table";
 
-const metadata: Metadata = { title: "Types" };
+const lead = "Every type you can import from the package.";
+
+const metadata: Metadata = { title: "Types", description: lead };
 
 function TypesPage() {
 	return (
-		<DocPage href="/docs/types" title="Types" lead="Every type you can import from the package.">
+		<DocPage href="/docs/types" title="Types" lead={lead}>
 			<CodeBlock
 				code={`import type {
   BlurViewProps,
