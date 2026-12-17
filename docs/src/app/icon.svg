@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<style>
+		.tile { fill: #0a0a0a }
+		.dot { fill: #fff }
+		@media (prefers-color-scheme: dark) {
+			.tile { fill: #fafafa }
+			.dot { fill: #0a0a0a }
+		}
+	</style>
+	<defs>
+		<filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+			<feGaussianBlur stdDeviation="1.7" />
+		</filter>
+	</defs>
+	<rect class="tile" width="32" height="32" rx="8" />
+	<circle class="dot" cx="20.25" cy="16" r="6.75" opacity=".62" filter="url(#blur)" />
+	<circle class="dot" cx="11.75" cy="16" r="6.75" />
+</svg>
