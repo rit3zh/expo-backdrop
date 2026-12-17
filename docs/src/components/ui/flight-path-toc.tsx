@@ -62,13 +62,11 @@ const THEME_CSS = `
   --toc-node-visited: #71717a;
   --toc-node-future: #a1a1aa;
 }
-@media (prefers-color-scheme: dark) {
-  [data-flight-toc-root] {
-    --toc-line-visited: #434343;
-    --toc-line-future: #434343;
-    --toc-node-visited: #444444;
-    --toc-node-future: #454545;
-  }
+[data-theme="dark"] [data-flight-toc-root] {
+  --toc-line-visited: #434343;
+  --toc-line-future: #434343;
+  --toc-node-visited: #444444;
+  --toc-node-future: #454545;
 }
 `;
 
