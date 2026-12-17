@@ -15,7 +15,7 @@ function SiteNav() {
 	const [pointed, setPointed] = useState<string | null>(null);
 
 	return (
-		<nav aria-label="Site" className="-mr-3 flex items-center gap-1 text-sm">
+		<nav aria-label="Site" className="flex items-center gap-1 text-sm">
 			{siteConfig.nav.map((item) => {
 				const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
 				return (
@@ -28,12 +28,12 @@ function SiteNav() {
 						onFocus={() => setPointed(item.href)}
 						onBlur={() => setPointed(null)}
 						className={cn(
-							"flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors hover:bg-surface hover:text-foreground",
+							"flex items-center gap-1.5 rounded-full px-3 py-1.5 max-sm:px-1.5 transition-colors hover:bg-surface hover:text-foreground",
 							current ? "text-foreground" : "text-muted-foreground",
 						)}
 					>
 						<NavIcon name={item.icon} active={current || pointed === item.href} />
-						{item.label}
+						<span className="max-sm:sr-only">{item.label}</span>
 					</Link>
 				);
 			})}
