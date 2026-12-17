@@ -4,15 +4,23 @@ import { useEffect } from "react";
 
 import felt from "@/components/sounds/felt";
 import pebble from "@/components/sounds/pebble";
-import { playSound, preloadSound, type Recipe } from "@/components/sounds/react-bits-sound";
+import {
+	playSound,
+	preloadSound,
+	setSoundMuted,
+	type Recipe,
+} from "@/components/sounds/react-bits-sound";
+import { useSoundEnabled } from "@/hooks/use-sound-enabled";
 
 /** Already the picked tab or option: clicking it changes nothing. */
-const PICKED = '[aria-selected="true"], [aria-pressed="true"]';
+const PICKED = '[aria-selected="true"], [aria-pressed="true"], [role="radio"][aria-checked="true"]';
 
 /** Pebble for going somewhere or copying; felt for changing something on the page. */
 function soundFor(target: Element): Recipe | null {
 	const control = target.closest<HTMLElement>("a[href], button");
 	if (!control || control.matches(PICKED)) return null;
+	// The sound button plays its own, and only when it turns sound on.
+	if (control.closest('[data-slot="sound-toggle"]')) return null;
 	if (control instanceof HTMLAnchorElement) {
 		const samePage = control.hash !== "" && control.pathname === window.location.pathname;
 		return samePage ? felt : pebble;
@@ -27,6 +35,10 @@ function play(sound: Recipe) {
 
 /** Gives every link, button and slider on the site its sound, from one place. */
 function ClickSounds() {
+	const enabled = useSoundEnabled();
+
+	useEffect(() => setSoundMuted(!enabled), [enabled]);
+
 	useEffect(() => {
 		preloadSound(pebble);
 		preloadSound(felt);
