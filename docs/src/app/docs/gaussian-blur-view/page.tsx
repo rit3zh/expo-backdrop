@@ -8,15 +8,13 @@ import { DocNote } from "@/components/docs/doc-note";
 import { DocPage } from "@/components/docs/doc-page";
 import { PropList } from "@/components/docs/prop-list";
 
-const metadata: Metadata = { title: "GaussianBlurView" };
+const lead = "Blurs its own children. For hidden content, soft glows and transitions.";
+
+const metadata: Metadata = { title: "GaussianBlurView", description: lead };
 
 function GaussianBlurViewPage() {
 	return (
-		<DocPage
-			href="/docs/gaussian-blur-view"
-			title="GaussianBlurView"
-			lead="Blurs its own children. For hidden content, soft glows and transitions."
-		>
+		<DocPage href="/docs/gaussian-blur-view" title="GaussianBlurView" lead={lead}>
 			<GaussianDemo />
 
 			<DocHeading id="usage">Usage</DocHeading>
