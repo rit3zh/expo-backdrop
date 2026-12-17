@@ -7,15 +7,13 @@ import { DocHeading } from "@/components/docs/doc-heading";
 import { DocPage } from "@/components/docs/doc-page";
 import { DocTable } from "@/components/docs/doc-table";
 
-const metadata: Metadata = { title: "Overview" };
+const lead = "Native blur views for Expo, built on public iOS and Android APIs only.";
+
+const metadata: Metadata = { title: "Overview", description: lead };
 
 function OverviewPage() {
 	return (
-		<DocPage
-			href="/docs"
-			title="Overview"
-			lead="Native blur views for Expo, built on public iOS and Android APIs only."
-		>
+		<DocPage href="/docs" title="Overview" lead={lead}>
 			<DemoVideo />
 			<p className="mt-8">
 				expo-backdrop gives you four views. Two blur <strong>what&apos;s behind them</strong>, so
