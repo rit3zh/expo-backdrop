@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary        = 'Real-time backdrop and content blur views for React Native'
   s.description    = 'Native blur views: a backdrop blur built on UIVisualEffectView, and a content blur built on SwiftUI\'s .blur modifier.'
   s.author         = ''
-  s.homepage       = 'https://docs.expo.dev/modules/'
+  s.homepage       = 'https://backdrop.rit3zh.dev'
   s.platforms      = {
     :ios => '16.4',
     :tvos => '16.4'
