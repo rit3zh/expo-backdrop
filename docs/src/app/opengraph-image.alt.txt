@@ -1,0 +1,1 @@
+Native blur for Expo, beside an iPhone whose photos blur as they scroll under the status bar
