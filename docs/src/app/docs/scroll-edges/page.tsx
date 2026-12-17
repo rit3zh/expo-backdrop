@@ -5,15 +5,13 @@ import { CodeBlock } from "@/components/docs/code-block";
 import { DocHeading } from "@/components/docs/doc-heading";
 import { DocPage } from "@/components/docs/doc-page";
 
-const metadata: Metadata = { title: "Scroll edges" };
+const lead = "Let a list slide under a blurred header, on iOS and Android.";
+
+const metadata: Metadata = { title: "Scroll edges", description: lead };
 
 function ScrollEdgesPage() {
 	return (
-		<DocPage
-			href="/docs/scroll-edges"
-			title="Scroll edges"
-			lead="Let a list slide under a blurred header, on iOS and Android."
-		>
+		<DocPage href="/docs/scroll-edges" title="Scroll edges" lead={lead}>
 			<DocHeading id="screen">The whole screen</DocHeading>
 			<p>
 				Three layers, in this order: the list, the blur, then the header. Views later in the tree
