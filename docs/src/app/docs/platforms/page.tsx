@@ -5,15 +5,13 @@ import { DocHeading } from "@/components/docs/doc-heading";
 import { DocPage } from "@/components/docs/doc-page";
 import { DocTable } from "@/components/docs/doc-table";
 
-const metadata: Metadata = { title: "Platform support" };
+const lead = "Where each component blurs, and what happens where it can't.";
+
+const metadata: Metadata = { title: "Platform support", description: lead };
 
 function PlatformsPage() {
 	return (
-		<DocPage
-			href="/docs/platforms"
-			title="Platform support"
-			lead="Where each component blurs, and what happens where it can't."
-		>
+		<DocPage href="/docs/platforms" title="Platform support" lead={lead}>
 			<DocTable
 				columns={["Component", "iOS", "Android"]}
 				rows={[
