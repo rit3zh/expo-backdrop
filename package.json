@@ -1,7 +1,7 @@
 {
   "name": "expo-backdrop",
   "version": "0.1.3",
-  "description": "Testing for now.",
+  "description": "Native blur views for Expo and React Native, on iOS and Android.",
   "main": "build/index.js",
   "types": "build/index.d.ts",
   "scripts": {
@@ -26,7 +26,7 @@
   },
   "author": "Ritesh. <119659853+rit3zh@users.noreply.github.com> (https://github.com/rit3zh)",
   "license": "MIT",
-  "homepage": "https://github.com/rit3zh/expo-backdrop#readme",
+  "homepage": "https://backdrop.rit3zh.dev",
   "dependencies": {},
   "devDependencies": {
     "@babel/core": "^7.26.0",
