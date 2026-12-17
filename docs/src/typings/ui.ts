@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 interface CopyButtonProps {
 	value: string;
@@ -40,11 +40,24 @@ interface ControlRowProps {
 	children: ReactNode;
 }
 
+/** A round button that's only an icon. `label` says what pressing it does. */
+interface IconButtonProps extends Omit<ComponentProps<"button">, "type" | "aria-label"> {
+	label: string;
+}
+
+interface PlaybackButtonProps {
+	playing: boolean;
+	onClick: () => void;
+	className?: string;
+}
+
 export type {
 	ControlRowProps,
 	CopyButtonProps,
+	IconButtonProps,
 	InstallCommandProps,
 	MorphProps,
 	OptionListItem,
 	OptionListProps,
+	PlaybackButtonProps,
 };
