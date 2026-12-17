@@ -7,15 +7,13 @@ import { DocHeading } from "@/components/docs/doc-heading";
 import { DocPage } from "@/components/docs/doc-page";
 import { PropList } from "@/components/docs/prop-list";
 
-const metadata: Metadata = { title: "BlurView" };
+const lead = "Blurs what's behind it, evenly. For cards, bars, sheets and buttons.";
+
+const metadata: Metadata = { title: "BlurView", description: lead };
 
 function BlurViewPage() {
 	return (
-		<DocPage
-			href="/docs/blur-view"
-			title="BlurView"
-			lead="Blurs what's behind it, evenly. For cards, bars, sheets and buttons."
-		>
+		<DocPage href="/docs/blur-view" title="BlurView" lead={lead}>
 			<BlurViewDemo />
 
 			<DocHeading id="usage">Usage</DocHeading>
