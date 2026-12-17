@@ -8,14 +8,16 @@ import { DocNote } from "@/components/docs/doc-note";
 import { DocPage } from "@/components/docs/doc-page";
 import { PropList } from "@/components/docs/prop-list";
 
-const metadata: Metadata = { title: "ComposeProgressiveBlurView" };
+const lead = "Blurs its own children, strongest at one edge. Android only.";
+
+const metadata: Metadata = { title: "ComposeProgressiveBlurView", description: lead };
 
 function ComposeProgressiveBlurViewPage() {
 	return (
 		<DocPage
 			href="/docs/compose-progressive-blur-view"
 			title="ComposeProgressiveBlurView"
-			lead="Blurs its own children, strongest at one edge. Android only."
+			lead={lead}
 		>
 			<ComposeDemo />
 
