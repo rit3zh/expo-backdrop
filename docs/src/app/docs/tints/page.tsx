@@ -6,15 +6,13 @@ import { CodeBlock } from "@/components/docs/code-block";
 import { DocHeading } from "@/components/docs/doc-heading";
 import { DocPage } from "@/components/docs/doc-page";
 
-const metadata: Metadata = { title: "Tints" };
+const lead = "The materials you can lay over a blur with the tint prop.";
+
+const metadata: Metadata = { title: "Tints", description: lead };
 
 function TintsPage() {
 	return (
-		<DocPage
-			href="/docs/tints"
-			title="Tints"
-			lead="The materials you can lay over a blur with the tint prop."
-		>
+		<DocPage href="/docs/tints" title="Tints" lead={lead}>
 			<TintGrid />
 			<p className="mt-4! text-[13px] text-faint">
 				These match the iOS materials. The ones without a suffix follow your light or dark mode.
