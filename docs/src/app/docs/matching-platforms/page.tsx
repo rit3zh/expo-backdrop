@@ -6,15 +6,14 @@ import { DocHeading } from "@/components/docs/doc-heading";
 import { DocPage } from "@/components/docs/doc-page";
 import { DocTable } from "@/components/docs/doc-table";
 
-const metadata: Metadata = { title: "Matching platforms" };
+const lead =
+	"Android's blur can look stronger than iOS at the same intensity. Here's how to even them out.";
+
+const metadata: Metadata = { title: "Matching platforms", description: lead };
 
 function MatchingPlatformsPage() {
 	return (
-		<DocPage
-			href="/docs/matching-platforms"
-			title="Matching platforms"
-			lead="Android's blur can look stronger than iOS at the same intensity. Here's how to even them out."
-		>
+		<DocPage href="/docs/matching-platforms" title="Matching platforms" lead={lead}>
 			<DocHeading id="reduce">Turn Android down</DocHeading>
 			<p>
 				Pick an <code>intensity</code> that looks right on iOS, then raise{" "}
