@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { EdgeStyleDemo } from "@/components/demos/edge-style-demo";
 import { ProgressiveDemo } from "@/components/demos/progressive-demo";
 import { CodeBlock } from "@/components/docs/code-block";
 import { DocHeading } from "@/components/docs/doc-heading";
 import { DocPage } from "@/components/docs/doc-page";
 import { PropList } from "@/components/docs/prop-list";
 
-const metadata: Metadata = { title: "ProgressiveBlurView" };
+const lead = "Blurs what's behind it, strongest at one edge. For headers and tab bars.";
+
+const metadata: Metadata = { title: "ProgressiveBlurView", description: lead };
 
 function ProgressiveBlurViewPage() {
 	return (
-		<DocPage
-			href="/docs/progressive-blur-view"
-			title="ProgressiveBlurView"
-			lead="Blurs what's behind it, strongest at one edge. For headers and tab bars."
-		>
-			<ProgressiveDemo />
+		<DocPage href="/docs/progressive-blur-view" title="ProgressiveBlurView" lead={lead}>
+			<EdgeStyleDemo />
 
 			<DocHeading id="usage">Usage</DocHeading>
 			<CodeBlock
@@ -51,6 +50,12 @@ function ProgressiveBlurViewPage() {
 				under an even wash of color. <code>scrollFallback</code> and <code>fallbackColor</code> have
 				no effect.
 			</p>
+
+			<DocHeading id="try-it">Try it</DocHeading>
+			<p>Scroll the photo, and change the props to see what each one does.</p>
+			<div className="mt-5">
+				<ProgressiveDemo />
+			</div>
 
 			<DocHeading id="props">Props</DocHeading>
 			<PropList
