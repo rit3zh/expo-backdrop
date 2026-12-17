@@ -1,6 +1,6 @@
 # expo-backdrop docs
 
-The docs site for [expo-backdrop](https://github.com/rit3zh/expo-backdrop). Next.js and Tailwind, deployed to Cloudflare Workers with [OpenNext](https://opennext.js.org/cloudflare).
+The docs site for [expo-backdrop](https://github.com/rit3zh/expo-backdrop), live at [backdrop.rit3zh.dev](https://backdrop.rit3zh.dev). Next.js and Tailwind, deployed to Cloudflare Workers with [OpenNext](https://opennext.js.org/cloudflare).
 
 ```bash
 npm install
