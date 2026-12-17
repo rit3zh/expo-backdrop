@@ -3,39 +3,41 @@ import type { Metadata, Viewport } from "next";
 import { ClickSounds } from "@/components/layout/click-sounds";
 import { MotionProvider } from "@/components/layout/motion-provider";
 import { PageEdge } from "@/components/layout/page-edge";
-import { siteConfig } from "@/config/site";
+import { ThemeProvider } from "@/components/layout/theme-provider";
+import { siteConfig, themeColors } from "@/config/site";
 
 import "allo-font";
 import "./globals.css";
 
-const title = `${siteConfig.name} · Native blur for Expo`;
-
 const metadata: Metadata = {
-	title: { default: title, template: `%s · ${siteConfig.name}` },
+	metadataBase: siteConfig.url ? new URL(siteConfig.url) : undefined,
+	title: { default: siteConfig.title, template: `%s · ${siteConfig.name}` },
 	description: siteConfig.description,
-	icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
-	openGraph: {
-		type: "website",
-		siteName: siteConfig.name,
-		title,
-		description: siteConfig.description,
-	},
+	applicationName: siteConfig.name,
+	authors: [{ name: "Ritesh", url: "https://github.com/rit3zh" }],
+	keywords: ["expo", "react native", "blur", "progressive blur", "backdrop", "ios", "android"],
+	// Titles, descriptions and the image are filled in from each page and `opengraph-image.png`.
+	openGraph: { type: "website", siteName: siteConfig.name, locale: "en_US" },
+	twitter: { card: "summary_large_image" },
 };
 
 const viewport: Viewport = {
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#ffffff" },
-		{ media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+		{ media: "(prefers-color-scheme: light)", color: themeColors.light },
+		{ media: "(prefers-color-scheme: dark)", color: themeColors.dark },
 	],
 };
 
 function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="en">
+		// next-themes sets `data-theme` before React sees the page, so the two differ on purpose.
+		<html lang="en" suppressHydrationWarning>
 			<body className="min-h-dvh">
-				<MotionProvider>{children}</MotionProvider>
-				<PageEdge />
-				<ClickSounds />
+				<ThemeProvider>
+					<MotionProvider>{children}</MotionProvider>
+					<PageEdge />
+					<ClickSounds />
+				</ThemeProvider>
 			</body>
 		</html>
 	);
