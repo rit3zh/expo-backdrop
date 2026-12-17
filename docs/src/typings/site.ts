@@ -17,11 +17,17 @@ interface NavIconProps {
 
 interface SiteConfig {
 	name: string;
+	/** The home page's title, and the fallback for pages without one. */
+	title: string;
 	description: string;
+	/** Where the site is deployed. Link previews need it to find the image. */
+	url?: string;
 	repo: string;
 	npm: string;
 	nav: NavItem[];
 }
+
+type Theme = "light" | "dark";
 
 interface SiteChromeProps {
 	className?: string;
@@ -36,4 +42,4 @@ interface LeadParagraphProps {
 	className?: string;
 }
 
-export type { LeadParagraphProps, NavIconProps, NavItem, SiteChromeProps, SiteConfig };
+export type { LeadParagraphProps, NavIconProps, NavItem, SiteChromeProps, SiteConfig, Theme };
