@@ -1,10 +1,12 @@
 import Link from "next/link";
 
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 import type { SiteChromeProps } from "@/typings";
 
 import { SiteNav } from "./site-nav";
+import { SoundToggle } from "./sound-toggle";
 
 function SiteHeader({ className }: SiteChromeProps) {
 	return (
@@ -16,7 +18,11 @@ function SiteHeader({ className }: SiteChromeProps) {
 				</span>
 				{siteConfig.name}
 			</Link>
-			<SiteNav />
+			<div className="flex items-center gap-1">
+				<SiteNav />
+				<SoundToggle />
+				<ThemeSwitcher className="sm:ml-2" />
+			</div>
 		</header>
 	);
 }
