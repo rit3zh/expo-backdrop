@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "expo-backdrop",
+	"name": "docs-backdrop",
 	"main": ".open-next/worker.js",
 	"compatibility_date": "2026-12-10",
 	"compatibility_flags": [
@@ -24,7 +24,7 @@
 			// Self-reference service binding, the service name must match the worker name
 			// see https://opennext.js.org/cloudflare/caching
 			"binding": "WORKER_SELF_REFERENCE",
-			"service": "expo-backdrop"
+			"service": "docs-backdrop"
 		}
 	],
 	"observability": {
