@@ -68,6 +68,12 @@ interface ComposeCanvasProps {
 	startOffset: number;
 }
 
+interface EdgeRecordingProps {
+	edgeStyle: EdgeStyle;
+	/** Whether it's the one showing. The other waits behind it, on its first frame. */
+	active: boolean;
+}
+
 interface DemoProp {
 	name: string;
 	value: string | number | boolean;
@@ -84,11 +90,14 @@ interface DemoCode {
 
 interface DemoPanelProps {
 	canvas: ReactNode;
+	canvasClassName?: string;
 	controls: ReactNode;
 	/** JSX that matches the controls, updated as they change. */
 	code: DemoCode;
 	/** The platform the canvas is drawn to match. */
 	matches?: "iOS" | "Android";
+	/** Replaces the line saying the browser draws the canvas. */
+	caption?: string;
 }
 
 export type {
@@ -99,6 +108,7 @@ export type {
 	DemoCode,
 	DemoPanelProps,
 	DemoProp,
+	EdgeRecordingProps,
 	EdgeStyle,
 	GaussianCanvasProps,
 	PhotoName,
